@@ -1,0 +1,56 @@
+# ============================================================
+# build-apk.yml — compila o APK da Lista de Tarefas na nuvem
+# do GitHub.
+#
+# Você NÃO precisa de Android Studio: a cada push na branch
+# main ou version_3.0 (ou ao clicar em "Run workflow" na aba Actions), o
+# GitHub monta o APK e o disponibiliza para baixar em
+# Actions → execução → Artifacts → lista-de-tarefas-apk.
+#
+# É um APK de depuração (debug): instala direto no celular,
+# sem loja. Para publicar na Play Store um dia, será preciso
+# gerar um AAB assinado.
+# ============================================================
+name: Gerar APK da Lista de Tarefas
+
+on:
+  push:
+    branches: [main, version_3.0]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar Java (necessário para compilar Android)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Instalar dependências (Capacitor)
+        run: npm install
+
+      - name: Montar a pasta www e criar o projeto Android
+        run: |
+          npm run prepare:www
+          npx cap add android
+          npx cap sync android
+
+      - name: Compilar o APK
+        working-directory: android
+        run: ./gradlew assembleDebug
+
+      - name: Disponibilizar o APK para baixar
+        uses: actions/upload-artifact@v4
+        with:
+          name: lista-de-tarefas-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
