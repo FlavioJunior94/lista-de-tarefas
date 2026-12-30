@@ -1,1 +1,12 @@
 Notação
+
+# Dependências e pastas geradas (build do APK via Capacitor/GitHub Actions)
+node_modules/
+www/
+android/
+dist/
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+*.log
