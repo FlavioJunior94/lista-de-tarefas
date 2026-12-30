@@ -5,6 +5,7 @@ node_modules/
 www/
 android/
 dist/
+resources/
 
 # Sistema operacional e editores
 .DS_Store
