@@ -97,3 +97,18 @@ Este é um aplicativo simples de lista de tarefas desenvolvido utilizando HTML, 
 - 📊 **Motivação:** Barra colorida incentiva o progresso
 - 🔄 **Flexibilidade:** Reordenação permite priorização dinâmica
 - 🛡️ **Confiabilidade:** Todas as funcionalidades mantêm a persistência de dados
+
+## Login e sincronização
+
+O aplicativo tem login opcional com Firebase. A pessoa pode entrar com a conta Google ou criar uma conta com e-mail e senha próprios. Logada, as tarefas ficam salvas na nuvem e sincronizam entre celular e computador. Sem login, o aplicativo continua funcionando como antes, salvando as tarefas só no aparelho.
+
+Cada usuário enxerga apenas as próprias tarefas. As regras de segurança do banco de dados garantem isso.
+
+Estrutura dos arquivos de login:
+
+- `assets/css/login.css` — visual da tela de login
+- `assets/css/banner.css` — visual do letreiro de download do aplicativo Android
+- `assets/js/firebase.js` — conexão com o Firebase
+- `assets/js/auth.js` — tela de login e botões de entrar e sair
+- `assets/js/tarefas.js` — sincronização das tarefas com a nuvem
+- `assets/js/banner.js` — esconde o letreiro de download dentro do aplicativo Android

@@ -5,10 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lista de Tarefas</title>
 <link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/login.css">
+<link rel="stylesheet" href="assets/css/banner.css">
 <link rel="shortcut icon" href="assets/images/task.png" type="image/x-icon">
 <link rel="stylesheet" href="assets/vendor/font-awesome/all.min.css">
 </head>
 <body>
+  <div id="tela-login" class="oculta">
+    <div class="login-card">
+      <h2>Lista de Tarefas</h2>
+      <p class="login-subtitulo">Entre para sincronizar suas tarefas</p>
+      <div id="login-erro"></div>
+      <button type="button" id="login-google" class="login-botao">Entrar com Google</button>
+      <div class="login-divisor">ou</div>
+      <input type="email" id="login-email" class="login-campo" placeholder="E-mail" autocomplete="email">
+      <input type="password" id="login-senha" class="login-campo" placeholder="Senha" autocomplete="current-password">
+      <button type="button" id="login-entrar" class="login-botao">Entrar</button>
+      <button type="button" id="login-criar" class="login-botao">Criar conta</button>
+      <button type="button" id="login-sem-login">Continuar sem login</button>
+    </div>
+  </div>
+
+  <div id="barra-usuario"></div>
+
   <div class="container">
     <h1>Lista de Tarefas</h1>
     <div class="progress-bar">
@@ -22,12 +41,10 @@
     </form>
   </div>
 
-  <!-- Letreiro do aplicativo Android: aparece só na versão web.
-       Dentro do APK ele é escondido pelo script abaixo. -->
-  <section id="baixar-apk" style="max-width: 700px; margin: 24px auto 0; padding: 28px 24px; text-align: center; color: #fff; background: linear-gradient(135deg, #245f70 0%, #2e7d6b 55%, #4caf50 100%); border-radius: 20px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);">
-    <h2 style="margin: 0 0 8px; font-size: 1.6em; font-weight: 700; letter-spacing: -0.5px;">Agora você também pode usar o aplicativo no Android!</h2>
-    <p style="margin: 0 0 20px; font-size: 1.05em; opacity: 0.92;">Leve sua Lista de Tarefas no celular, direto na tela inicial, sem precisar abrir o navegador.</p>
-    <a href="https://github.com/FlavioJunior94/lista-de-tarefas/releases/latest" target="_blank" rel="noopener" style="display: inline-block; padding: 16px 32px; background-color: #fff; color: #245f70; font-size: 1.15em; font-weight: 700; text-decoration: none; border-radius: 999px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);">Baixar o aplicativo (APK)</a>
+  <section id="baixar-apk">
+    <h2>Agora você também pode usar o aplicativo no Android!</h2>
+    <p>Leve sua Lista de Tarefas no celular, direto na tela inicial, sem precisar abrir o navegador.</p>
+    <a href="https://github.com/FlavioJunior94/lista-de-tarefas/releases/latest" target="_blank" rel="noopener">Baixar o aplicativo (APK)</a>
   </section>
 
   <footer>
@@ -35,15 +52,8 @@
     Desenvolvido por &#128640; <a href="https://github.com/FlavioJunior94" target="_blank">Flavio dos Santos Junior</a>.
   </footer>
 
-  <script>
-    // Dentro do APK o link de download não faz sentido: esconde.
-    // O Capacitor injeta window.Capacitor no app nativo; no
-    // navegador comum ele não existe e o link continua visível.
-    if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) {
-      document.getElementById('baixar-apk').style.display = 'none';
-    }
-  </script>
-
   <script src="assets/js/script.js"></script>
+  <script src="assets/js/banner.js"></script>
+  <script type="module" src="assets/js/auth.js"></script>
 </body>
 </html>
