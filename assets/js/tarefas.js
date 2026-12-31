@@ -1,5 +1,5 @@
 import { db } from './firebase.js';
-import { doc, getDoc, setDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
+import { doc, getDoc, setDoc, deleteDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
 
 let usuarioAtual = null;
 let pararDeOuvir = null;
@@ -80,6 +80,19 @@ export async function iniciarSincronizacao(usuario) {
     mostrarTarefasDaConta(daNuvem);
   }, function () {
   });
+}
+
+export async function apagarTarefasDaNuvem(usuario) {
+  const referencia = doc(db, 'users', usuario.uid);
+  const documento = await getDoc(referencia);
+  const copia = documento.exists() ? documento.data() : null;
+  await deleteDoc(referencia);
+  return copia;
+}
+
+export async function restaurarTarefasNaNuvem(usuario, copia) {
+  if (!copia) return;
+  await setDoc(doc(db, 'users', usuario.uid), copia);
 }
 
 export function pararSincronizacao() {

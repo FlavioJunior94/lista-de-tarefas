@@ -104,6 +104,7 @@
   max-width: 700px;
   margin: 0 auto 12px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   align-items: center;
   gap: 10px;
@@ -112,6 +113,7 @@
   min-height: 40px;
 }
 #barra-usuario button {
+  min-height: 44px;
   padding: 10px 20px;
   font-size: 0.95em;
   font-weight: 700;
@@ -121,3 +123,9 @@
   color: #fff;
   cursor: pointer;
 }
+#barra-usuario .botao-excluir-conta {
+  border-color: #ffb3ab;
+  background: rgba(183, 28, 28, 0.35);
+  color: #ffe9e6;
+}
+#barra-usuario button:disabled { opacity: 0.6; cursor: wait; }
