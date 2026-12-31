@@ -2,6 +2,16 @@
 
 Este é um aplicativo simples de lista de tarefas desenvolvido utilizando HTML, CSS e JavaScript. Ele permite que você gerencie suas tarefas diárias, marcando-as como concluídas, removendo tarefas e visualizando o progresso geral através de um gráfico de barras.
 
+## VERSÃO 3.0
+
+Nesta versão o aplicativo ganhou uma versão para Android e login com sincronização das tarefas:
+
+- Aplicativo Android em APK, gerado automaticamente pelo GitHub Actions, com o ícone original do projeto.
+- Letreiro na página web para baixar o aplicativo Android.
+- Login com conta Google ou com e-mail e senha próprios, usando o Firebase.
+- Quem entra na conta tem as tarefas sincronizadas entre celular e computador. Sem login, o aplicativo continua salvando as tarefas só no aparelho.
+- Código organizado, com CSS e JavaScript em arquivos separados.
+
 ![Screenshot](assets/images/screen.jpg)
 
 ## Funcionalidades
