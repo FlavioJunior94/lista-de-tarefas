@@ -1,11 +1,12 @@
 import { auth } from './firebase.js';
-import { iniciarSincronizacao, pararSincronizacao } from './tarefas.js';
+import { iniciarSincronizacao, pararSincronizacao, apagarTarefasDaNuvem, restaurarTarefasNaNuvem } from './tarefas.js';
 import {
   GoogleAuthProvider,
   signInWithPopup,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   signOut,
+  deleteUser,
   onAuthStateChanged
 } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js';
 
@@ -105,6 +106,53 @@ function mostrarBarraDeslogado() {
   barraUsuario.appendChild(botao);
 }
 
+function loginRecente(usuario) {
+  const ultimoLogin = Date.parse(usuario.metadata.lastSignInTime);
+  if (!ultimoLogin) return true;
+  return Date.now() - ultimoLogin < 5 * 60 * 1000;
+}
+
+async function excluirConta(usuario, botao) {
+  const confirmou = window.confirm('Excluir sua conta?\n\nIsso apaga sua conta e todas as suas tarefas da nuvem, sem volta.');
+  if (!confirmou) return;
+  if (!loginRecente(usuario)) {
+    window.alert('Para excluir a conta, é preciso ter entrado há pouco. Saia da conta, entre de novo e toque em Excluir conta outra vez. Nada foi apagado.');
+    return;
+  }
+  botao.disabled = true;
+  botao.textContent = 'Excluindo...';
+  pararSincronizacao();
+  let copia = null;
+  try {
+    copia = await apagarTarefasDaNuvem(usuario);
+    await deleteUser(usuario);
+  } catch (erro) {
+    let restaurou = true;
+    try {
+      await restaurarTarefasNaNuvem(usuario, copia);
+    } catch (e) {
+      restaurou = false;
+    }
+    iniciarSincronizacao(usuario);
+    botao.disabled = false;
+    botao.textContent = 'Excluir conta';
+    if (!restaurou) {
+      window.alert('Não foi possível excluir a conta e também não foi possível restaurar suas tarefas na nuvem. Elas continuam neste aparelho.');
+    } else if (erro && erro.code === 'auth/requires-recent-login') {
+      window.alert('Para excluir a conta, é preciso ter entrado há pouco. Saia da conta, entre de novo e toque em Excluir conta outra vez. Nada foi apagado.');
+    } else {
+      window.alert('Não foi possível excluir a conta agora. Nada foi apagado. Tente de novo em instantes.');
+    }
+    return;
+  }
+  if (window.receberTarefasDaNuvem) window.receberTarefasDaNuvem([]);
+  localStorage.removeItem('tasks');
+  localStorage.removeItem('tasksOwner');
+  localStorage.removeItem('usar-sem-login');
+  telaLogin.classList.remove('oculta');
+  window.alert('Conta excluída.');
+}
+
 function mostrarBarraLogado(usuario) {
   barraUsuario.innerHTML = '';
   const nome = document.createElement('span');
@@ -115,8 +163,16 @@ function mostrarBarraLogado(usuario) {
   botao.addEventListener('click', function () {
     signOut(auth);
   });
+  const botaoExcluir = document.createElement('button');
+  botaoExcluir.type = 'button';
+  botaoExcluir.className = 'botao-excluir-conta';
+  botaoExcluir.textContent = 'Excluir conta';
+  botaoExcluir.addEventListener('click', function () {
+    excluirConta(usuario, botaoExcluir);
+  });
   barraUsuario.appendChild(nome);
   barraUsuario.appendChild(botao);
+  barraUsuario.appendChild(botaoExcluir);
 }
 
 onAuthStateChanged(auth, function (usuario) {
