@@ -66,7 +66,16 @@ async function tentar(acao) {
   }
 }
 
+function estaNoAplicativo() {
+  return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+}
+
 document.getElementById('login-google').addEventListener('click', function () {
+  if (estaNoAplicativo()) {
+    mostrarErro('No aplicativo, o login é com e-mail e senha. O login com Google funciona na versão web.');
+    campoEmail.focus();
+    return;
+  }
   tentar(function () {
     return signInWithPopup(auth, new GoogleAuthProvider());
   });
