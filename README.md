@@ -12,6 +12,10 @@ Nesta versão o aplicativo ganhou uma versão para Android e login com sincroniz
 - Quem entra na conta tem as tarefas sincronizadas entre celular e computador. Sem login, o aplicativo continua salvando as tarefas só no aparelho.
 - Código organizado, com CSS e JavaScript em arquivos separados.
 
+![Tela de login](assets/images/login.png)
+
+---
+
 ![Screenshot](assets/images/screen.jpg)
 
 ## Funcionalidades
