@@ -38,7 +38,17 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function saveTasks() {
     localStorage.setItem('tasks', JSON.stringify(tasks));
+    if (window.salvarTarefasNaNuvem) {
+      window.salvarTarefasNaNuvem(tasks);
+    }
   }
+
+  window.receberTarefasDaNuvem = function(tarefasDaNuvem) {
+    tasks = tarefasDaNuvem;
+    localStorage.setItem('tasks', JSON.stringify(tasks));
+    updateTasks();
+    updateProgress();
+  };
 
   function updateTasks() {
     taskList.innerHTML = '';
